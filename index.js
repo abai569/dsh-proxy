@@ -7,7 +7,7 @@
  */
 
 import z from '@deepseek-ai/schemastery'
-import { PROXY_MODES, createEngine, readSection } from './lib/proxy-core.js'
+import { DEFAULT_NO_KEEP_ALIVE_HOSTS, PROXY_MODES, createEngine, readSection } from './lib/proxy-core.js'
 
 export { readSection }
 
@@ -116,6 +116,8 @@ export const Config = z.object({
   noProxy: z.array(String).default(DEFAULT_NO_PROXY).volatile(),
   /** In `direct` mode, only hosts matching these rules go through `proxy`. */
   proxyOnly: z.array(String).default(DEFAULT_PROXY_ONLY).volatile(),
+  /** Hosts that never reuse a pooled socket (avoids upstream idle-socket RST). */
+  noKeepAliveHosts: z.array(String).default(DEFAULT_NO_KEEP_ALIVE_HOSTS).volatile(),
   /** Also export HTTP(S)_PROXY/NO_PROXY so later child processes follow the route. */
   exportEnv: z.boolean().default(true).volatile(),
   /** Keep loopback traffic direct regardless of the bypass rules. */

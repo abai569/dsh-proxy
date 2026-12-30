@@ -4,6 +4,8 @@ Harness 内出站请求的运行时开关式代理。三档路由：**直连**�
 
 > **0.1.10+ 白名单分流**：选「直连」时可填「仅这些域名/IP 走代理」（`proxyOnly`）和代理地址，只有命中列表的请求走代理，其余全部直连；该模式还会启动一个仅绑定 `127.0.0.1` 的本地转发器并导出给子进程（git / npm / curl），因此子进程也按同一白名单分流。首次安装内置 44 条常用境外域名（`proxyOnly`）与 22 条国内直连地址（`noProxy`），均可在「网络代理」面板自由编辑并点「保存」。侧栏 WorkBuddy 下方新增「网络代理」入口，底部地球按钮仍可一键切换模式且不丢配置。
 
+> **0.1.12 上游长连接保护**：`noKeepAliveHosts` 默认包含 `codebuddy.cn`，命中该列表的请求不复用 undici 连接池（直连与代理两条腿都不复用），避免上游悄悄关闭空闲 socket 后下一次流式对话撞上 `ECONNRESET` / `UND_ERR_SOCKET`。其他域名仍保持 keep-alive，不影响性能。
+
 Configure it in **Settings → General → Network proxy** (设置 → 通用 → 网络代理), or click the globe button at the sidebar foot to switch mode in one click. The same values live in the profile patch as the `dsh-proxy` row's `config`, so a hand edit and the settings UI converge on one source.
 
 ## 安装 / Install
