@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Network proxy",
+    "description": "Routes outbound requests made inside the Harness through an HTTP(S) or SOCKS5 proxy, without a restart. In Direct mode you can list 'Proxy only these hosts' so e.g. GitHub uses the proxy while domestic traffic stays direct; with environment export on, a loopback-only local forwarder gives child processes (git / npm / curl) the same allowlist. Follow system and Manual are also available. Open the 'Network proxy' sidebar panel for full settings, or use the globe button at the sidebar foot to switch mode while keeping all saved settings. Turning the bundle off restores the original dispatcher and environment."
+  }
+}
